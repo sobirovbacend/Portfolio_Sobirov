@@ -1,1 +1,1 @@
-web: gunicorn portapp.wsgi
+web: gunicorn portfolio.wsgi
