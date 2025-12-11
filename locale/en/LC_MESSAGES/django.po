@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-27 09:59+0500\n"
+"POT-Creation-Date: 2025-11-29 21:06+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,7 +63,7 @@ msgstr "Dropdown"
 #: portapp/templates/index.html:80 portapp/templates/portfolio.html:65
 #: portapp/templates/resume.html:58 portapp/templates/services.html:65
 msgid "Til"
-msgstr "Language"
+msgstr "language"
 
 #: portapp/templates/about.html:104 portapp/templates/contact.html:103
 #: portapp/templates/index.html:119 portapp/templates/portfolio.html:104
@@ -77,17 +77,70 @@ msgstr "Login"
 msgid " Contact "
 msgstr "Contact"
 
-#: portapp/templates/about.html:148 portapp/templates/index.html:155
+#: portapp/templates/about.html:144 portapp/templates/index.html:155
 msgid "Portfoliomni ko‘ring"
-msgstr "View My Portfolio"
+msgstr "See my portfolio"
 
-#: portapp/templates/about.html:151
+#: portapp/templates/about.html:147
 msgid "Rezumeyni Yuklash"
-msgstr "Download Resume"
+msgstr "Upload Resume"
+
+#: portapp/templates/about.html:183
+msgid "Sarkor Telecom"
+msgstr ""
+
+#: portapp/templates/about.html:184
+msgid "Sarkor Telecom’da sales agent sifatida ishladim."
+msgstr ""
+
+#: portapp/templates/about.html:190
+msgid "Najot Ta'lim"
+msgstr ""
+
+#: portapp/templates/about.html:191
+msgid "Bacend-Python-Django"
+msgstr ""
+
+#: portapp/templates/about.html:197
+msgid "Ta'lim"
+msgstr ""
+
+#: portapp/templates/about.html:198
+msgid "Algoritm Python database django orm rest"
+msgstr ""
+
+#: portapp/templates/about.html:227
+msgid "G‘oyalarni funksional va chiroyli raqamli tajribaga aylantiraman."
+msgstr "I turn ideas into functional and beautiful digital experiences."
+
+#: portapp/templates/about.html:236
+msgid "Web"
+msgstr "Web"
+
+#: portapp/templates/about.html:242
+msgid "Qo'shiq"
+msgstr "Song"
+
+#: portapp/templates/about.html:248
+msgid "Sayohat"
+msgstr "Travel"
+
+#: portapp/templates/about.html:254
+msgid "Muammoni hal qilish"
+msgstr "Solving the problem"
+
+#: portapp/templates/about.html:269
+msgid "Skills"
+msgstr "Skills"
+
+#: portapp/templates/about.html:270
+msgid ""
+"Yangi texnologiyalarni o‘rganishga va amaliyotda qo‘llashga doim tayyorman."
+msgstr "I am always ready to learn and apply new technologies in practice."
 
 #: portapp/templates/index.html:156
 msgid "Bog‘lanish"
-msgstr "Contact Me"
+msgstr "Get in Touch"
 
 #: portapp/templates/index.html:173
 msgid "Code"
@@ -118,10 +171,8 @@ msgid "Language"
 msgstr ""
 
 #: templates/partials/navbar.html:55
-#, fuzzy
-#| msgid " Contact "
 msgid "Contact"
-msgstr "Contact"
+msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/messages/apps.py:16
 msgid "Messages"

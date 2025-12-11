@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-27 09:59+0500\n"
+"POT-Creation-Date: 2025-11-29 21:06+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,7 +32,7 @@ msgstr "Главная"
 #: portapp/templates/portfolio.html:55 portapp/templates/resume.html:48
 #: portapp/templates/services.html:55 templates/partials/navbar.html:5
 msgid "About"
-msgstr "О себе"
+msgstr "О нас"
 
 #: portapp/templates/about.html:56 portapp/templates/contact.html:55
 #: portapp/templates/index.html:71 portapp/templates/portfolio.html:56
@@ -59,19 +59,19 @@ msgstr "Портфолио"
 #: portapp/templates/resume.html:52 portapp/templates/services.html:59
 #: templates/partials/navbar.html:10
 msgid "Dropdown"
-msgstr "Меню"
+msgstr "Выпадающее меню"
 
 #: portapp/templates/about.html:65 portapp/templates/contact.html:64
 #: portapp/templates/index.html:80 portapp/templates/portfolio.html:65
 #: portapp/templates/resume.html:58 portapp/templates/services.html:65
 msgid "Til"
-msgstr "Язык"
+msgstr "язык"
 
 #: portapp/templates/about.html:104 portapp/templates/contact.html:103
 #: portapp/templates/index.html:119 portapp/templates/portfolio.html:104
 #: portapp/templates/resume.html:97 portapp/templates/services.html:104
 msgid "Login"
-msgstr "Войти"
+msgstr "войти"
 
 #: portapp/templates/about.html:107 portapp/templates/contact.html:106
 #: portapp/templates/index.html:122 portapp/templates/portfolio.html:107
@@ -79,25 +79,78 @@ msgstr "Войти"
 msgid " Contact "
 msgstr "Контакты"
 
-#: portapp/templates/about.html:148 portapp/templates/index.html:155
+#: portapp/templates/about.html:144 portapp/templates/index.html:155
 msgid "Portfoliomni ko‘ring"
 msgstr "Посмотреть мое портфолио"
 
-#: portapp/templates/about.html:151
+#: portapp/templates/about.html:147
 msgid "Rezumeyni Yuklash"
-msgstr "Скачать резюме"
+msgstr "Загрузить резюме"
+
+#: portapp/templates/about.html:183
+msgid "Sarkor Telecom"
+msgstr ""
+
+#: portapp/templates/about.html:184
+msgid "Sarkor Telecom’da sales agent sifatida ishladim."
+msgstr ""
+
+#: portapp/templates/about.html:190
+msgid "Najot Ta'lim"
+msgstr ""
+
+#: portapp/templates/about.html:191
+msgid "Bacend-Python-Django"
+msgstr ""
+
+#: portapp/templates/about.html:197
+msgid "Ta'lim"
+msgstr ""
+
+#: portapp/templates/about.html:198
+msgid "Algoritm Python database django orm rest"
+msgstr ""
+
+#: portapp/templates/about.html:227
+msgid "G‘oyalarni funksional va chiroyli raqamli tajribaga aylantiraman."
+msgstr "Я превращаю идеи в функциональные и красивые цифровые решения."
+
+#: portapp/templates/about.html:236
+msgid "Web"
+msgstr "Интернет"
+
+#: portapp/templates/about.html:242
+msgid "Qo'shiq"
+msgstr "Песня"
+
+#: portapp/templates/about.html:248
+msgid "Sayohat"
+msgstr "Путешествовать"
+
+#: portapp/templates/about.html:254
+msgid "Muammoni hal qilish"
+msgstr "Решение проблем"
+
+#: portapp/templates/about.html:269
+msgid "Skills"
+msgstr "Навыки"
+
+#: portapp/templates/about.html:270
+msgid ""
+"Yangi texnologiyalarni o‘rganishga va amaliyotda qo‘llashga doim tayyorman."
+msgstr "Я всегда готов учиться и применять новые технологии на практике."
 
 #: portapp/templates/index.html:156
 msgid "Bog‘lanish"
-msgstr "Связаться"
+msgstr "Связь"
 
 #: portapp/templates/index.html:173
 msgid "Code"
-msgstr "Кодер"
+msgstr "Код"
 
 #: portapp/templates/index.html:177
 msgid "master"
-msgstr "Мастер"
+msgstr "мастер"
 
 #: portapp/templates/index.html:181
 msgid "Ideas"
@@ -120,10 +173,8 @@ msgid "Language"
 msgstr ""
 
 #: templates/partials/navbar.html:55
-#, fuzzy
-#| msgid " Contact "
 msgid "Contact"
-msgstr "Контакты"
+msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/messages/apps.py:16
 msgid "Messages"

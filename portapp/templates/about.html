@@ -53,8 +53,6 @@
             <ul>
                 <li><a href="{% url 'index' %}">{% trans "Home" %}</a></li>
                 <li><a href="{% url 'about' %}" class="active">{% trans "About" %}</a></li>
-                <li><a href="{% url 'resume' %}">{% trans "Resume" %}</a></li>
-                <li><a href="{% url 'services' %}">{% trans "Services" %}</a></li>
                 <li><a href="{% url 'portfolio' %}">{% trans "Portfolio" %}</a></li>
                 <li class="dropdown"><a href="#"><span>{% trans "Dropdown" %}</span> <i
                         class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -127,7 +125,7 @@
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
             <h2>{% trans "About" %}</h2>
-<!--            <p>Dasturlashdagi asosiy maqsadim — real muammolarni yechadigan, foydalanuvchilar uchun qulay va sifatli tizimlar yaratish. O‘rganishga chanqoqman va har kuni o‘z ustimda ishlashni, yangi texnologiyalarni o‘rganishni davom ettiraman.</p>-->
+            <!--            <p>Dasturlashdagi asosiy maqsadim — real muammolarni yechadigan, foydalanuvchilar uchun qulay va sifatli tizimlar yaratish. O‘rganishga chanqoqman va har kuni o‘z ustimda ishlashni, yangi texnologiyalarni o‘rganishni davom ettiraman.</p>-->
             <p>{{about.titledescpteg}}</p>
         </div><!-- End Section Title -->
 
@@ -137,17 +135,13 @@
             <div class="row align-items-center justify-content-between gy-5 mb-5">
                 <div class="col-lg-7" data-aos="fade-right" data-aos-delay="150">
                     <div class="intro-content">
-<!--                        <h2 class="headline">Men Sobirov Salohiddin — ishtiyoqli va mehnatkash backend dasturchiman.</h2>-->
                         <h2>{{about.titlename}}</h2>
-<!--                        <p class="lead">-->
-<!--Dasturlashdagi asosiy maqsadim — real muammolarni yechadigan, foydalanuvchilar uchun qulay va sifatli tizimlar yaratish. O‘rganishga chanqoqman va har kuni o‘z ustimda ishlashni, yangi texnologiyalarni o‘rganishni davom ettiraman.-->
-<!--                        </p>-->
                         <p>{{about.description}}</p>
                         <div class="cta-group">
-                            <a href="#portfolio" class="btn-ghost">
+                            <a href="{% url 'portfolio' %}" class="btn-ghost">
                                 {% trans "Portfoliomni ko‘ring" %} <i class="bi bi-arrow-up-right"></i>
                             </a>
-                            <a href="#" class="link-underline">
+                            <a href="#" class="link-underline" data-bs-toggle="modal" data-bs-target="#resumeModal">
                                 {% trans "Rezumeyni Yuklash" %} <i class="bi bi-download"></i>
                             </a>
                         </div>
@@ -163,83 +157,72 @@
             </div>
             <!-- End Intro + Photo -->
 
-            <!-- Skills Grid -->
+            <!-- Skills Grid  services -->
             <div class="mb-5">
                 <div class="row g-4">
-                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+                    {% for item in services %}
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
                         <div class="skill-item">
-                            <i class="bi bi-layout-text-window"></i>
-                            <h3>UI/UX</h3>
-                            <p>Vivamus sagittis lacus molestie placerat.</p>
+                            <i class="{{ item.icon_class }}"></i>
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.description }}</p>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="180">
-                        <div class="skill-item">
-                            <i class="bi bi-code-slash"></i>
-                            <h3>React.js</h3>
-                            <p>Maecenas pharetra magna sit amet risus.</p>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="240">
-                        <div class="skill-item">
-                            <i class="bi bi-phone"></i>
-                            <h3>Mobile-first</h3>
-                            <p>Donec id elit non mi porta gravida.</p>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                        <div class="skill-item">
-                            <i class="bi bi-camera"></i>
-                            <h3>Photography</h3>
-                            <p>Aliquam euismod nunc at augue cursus.</p>
-                        </div>
-                    </div>
+                    {% empty %}
+                    <p>No services found</p>
+                    {% endfor %}
                 </div>
             </div>
+
+
+            <!--                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="180">-->
+            <!--                        <div class="skill-item">-->
+            <!--                            <i class="bi bi-wifi"></i>-->
+            <!--                            <h3>{% trans "Sarkor Telecom" %}</h3>-->
+            <!--                            <p>{% trans "Sarkor Telecom’da sales agent sifatida ishladim." %}</p>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="240">-->
+            <!--                        <div class="skill-item">-->
+            <!--                            <i class="bi bi-hdd-network"></i>-->
+            <!--                            <h3>{% trans "Najot Ta'lim" %}</h3>-->
+            <!--                            <p>{% trans "Bacend-Python-Django" %}</p>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">-->
+            <!--                        <div class="skill-item">-->
+            <!--                            <i class="bi bi-code-slash"></i>-->
+            <!--                            <h3>{% trans "Ta'lim" %}</h3>-->
+            <!--                            <p>{% trans "Algoritm Python database django orm rest" %}</p>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+
             <!-- End Skills Grid -->
 
             <!-- Journey Timeline -->
             <div class="mb-5">
+
                 <div class="row g-4">
+                    {% for item in timeline%}
                     <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
                         <article class="timeline-item">
                             <span class="dot"></span>
-                            <time>2018</time>
-                            <h4>B.A. in Design</h4>
-                            <p>Quisque euismod turpis ut sapien luctus bibendum.</p>
+                            <time>{{item.year}}</time>
+                            <h4>{{item.title}}</h4>
+                            <p>{{item.description}}</p>
                         </article>
                     </div>
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
-                        <article class="timeline-item">
-                            <span class="dot"></span>
-                            <time>2020</time>
-                            <h4>Freelance Start</h4>
-                            <p>Mauris non arcu non urna convallis vulputate.</p>
-                        </article>
-                    </div>
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
-                        <article class="timeline-item">
-                            <span class="dot"></span>
-                            <time>2022</time>
-                            <h4>Joined Creative Studio</h4>
-                            <p>Nunc sed nibh et libero fermentum posuere.</p>
-                        </article>
-                    </div>
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                        <article class="timeline-item">
-                            <span class="dot"></span>
-                            <time>2024</time>
-                            <h4>Lead Frontend</h4>
-                            <p>Proin commodo massa sit amet urna pretium.</p>
-                        </article>
-                    </div>
+                    {% empty %}
+                    <p>Jigar topilmadi Bazada Malumot</p>
+                    {% endfor %}
+
                 </div>
             </div>
             <!-- End Journey Timeline -->
 
             <!-- Quote -->
             <blockquote class="personal-quote text-center mb-5" data-aos="fade-down" data-aos-delay="200">
-                <p>"G‘oyalarni funksional va chiroyli raqamli tajribaga aylantiraman."</p>
+                <p>{% trans "G‘oyalarni funksional va chiroyli raqamli tajribaga aylantiraman." %}</p>
             </blockquote>
             <!-- End Quote -->
 
@@ -247,148 +230,100 @@
             <div class="row g-3 justify-content-center">
                 <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="120">
                     <div class="fact-pill">
-                        <i class="bi bi-magic"></i>
-                        <span>Minimalism</span>
+                        <i class="bi bi-code"></i>
+                        <span>{% trans "Web" %}</span>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="160">
                     <div class="fact-pill">
                         <i class="bi bi-headphones"></i>
-                        <span>Lo-fi Beats</span>
+                        <span>{% trans "Qo'shiq" %}</span>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="200">
                     <div class="fact-pill">
                         <i class="bi bi-geo-alt"></i>
-                        <span>City Walks</span>
+                        <span>{% trans "Sayohat" %}</span>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="240">
                     <div class="fact-pill">
-                        <i class="bi bi-brush"></i>
-                        <span>Sketching</span>
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <span>{% trans "Muammoni hal qilish" %}</span>
                     </div>
                 </div>
             </div>
             <!-- End Fun Facts -->
 
         </div>
+        <!-- Modal -->
+        <div class="modal fade" id="resumeModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="resumeModalLabel">{% trans "Rezumeyni Yuklash" %}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <p>{% trans "Iltimos, CAPTCHA’ni to‘ldiring:" %}</p>
+                        <div id="recaptcha-container" class="d-inline-block"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <a id="downloadResume" href="#" class="btn btn-primary disabled">
+                            {% trans "Yuklash" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </section><!-- /About Section -->
+
+
+
+    <!-- reCAPTCHA JS -->
+
+
 
     <!-- Skills Section -->
     <section id="skills" class="skills section">
 
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
-            <h2>Skills</h2>
-            <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis
-                unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+            <h2>{% trans "Skills" %}</h2>
+            <p>{% trans "Yangi texnologiyalarni o‘rganishga va amaliyotda qo‘llashga doim tayyorman." %}</p>
         </div><!-- End Section Title -->
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
 
             <div class="row g-4 skills-animation">
-
+                {% for item in skillsabout %}
                 <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
                     <div class="skill-box">
-                        <h3>Python</h3>
-                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
-                        <span class="text-end d-block">90%</span>
+                        <h3>{{item.title}}</h3>
+                        <p>{{item.descriptionskills}}</p>
+                        <span class="text-end d-block">{{item.skillsfoiz}}%</span>
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0"
-                                 aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                    <div class="skill-box">
-                        <h3>Django</h3>
-                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</p>
-                        <span class="text-end d-block">90%</span>
-                        <div class="progress">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0"
-                                 aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-box">
-                        <h3>Django Rest</h3>
-                        <p>Neque porro quisquam est qui dolorem ipsum quia dolor.</p>
-                        <span class="text-end d-block">80%</span>
-                        <div class="progress">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0"
-                                 aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-                    <div class="skill-box">
-                        <h3>PostgreSQL|SQLite)</h3>
-                        <p>Quis autem vel eum iure reprehenderit qui in ea voluptate.</p>
-                        <span class="text-end d-block">55%</span>
-                        <div class="progress">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0"
-                                 aria-valuemax="100">
+                            <div class="progress-bar" role="progressbar"
+                                 style="width: {{ item.skillsfoiz }}%;"
+                                 aria-valuenow="{{ item.skillsfoiz }}" aria-valuemin="0" aria-valuemax="100">
                             </div>
                         </div>
                     </div>
+
                 </div>
+                {% endfor %}
+
 
             </div>
+
 
         </div>
 
     </section><!-- /Skills Section -->
 
     <!-- Stats Section -->
-    <section id="stats" class="stats section dark-background">
-
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="row align-items-center">
-<!--                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">-->
-<!--                    <div class="avatars d-flex align-items-center">-->
-<!--                        <img src="assets/img/person/person-m-2.webp" alt="Avatar 1" class="rounded-circle"-->
-<!--                             loading="lazy">-->
-<!--                        <img src="assets/img/person/person-m-3.webp" alt="Avatar 2" class="rounded-circle"-->
-<!--                             loading="lazy">-->
-<!--                        <img src="assets/img/person/person-f-5.webp" alt="Avatar 3" class="rounded-circle"-->
-<!--                             loading="lazy">-->
-<!--                        <img src="assets/img/person/person-m-5.webp" alt="Avatar 4" class="rounded-circle"-->
-<!--                             loading="lazy">-->
-<!--                    </div>-->
-<!--                </div>-->
-
-                <div class="col-lg-8">
-                    <div class="row counters">
-                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                            <h2><span data-purecounter-start="0" data-purecounter-end="185"
-                                      data-purecounter-duration="1" class="purecounter"></span>+</h2>
-                            <p>Nemo enim ipsam</p>
-                        </div>
-
-                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
-                            <h2><span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1"
-                                      class="purecounter"></span>K</h2>
-                            <p>Voluptatem sequi</p>
-                        </div>
-
-                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
-                            <h2><span data-purecounter-start="0" data-purecounter-end="128"
-                                      data-purecounter-duration="1" class="purecounter"></span>+</h2>
-                            <p>Dolor sit consectetur</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section><!-- /Stats Section -->
+    <!-- /Stats Section -->
 
     <!-- Testimonials Section -->
 
@@ -431,6 +366,42 @@
 <!-- Main JS File -->
 <script src="{% static 'assets/js/main.js' %}"></script>
 
-</body>
+<!-- reCAPTCHA JS -->
+<script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
 
+<script>
+let recaptchaToken = null;
+
+function onloadCallback() {
+    grecaptcha.render('recaptcha-container', {
+        'sitekey': '6LdtLRwsAAAAABp2xbzkwnH0sqjmby5833Md8G4D',
+        'callback': onRecaptchaSuccess
+    });
+}
+
+function onRecaptchaSuccess(token) {
+    recaptchaToken = token;
+    const downloadBtn = document.getElementById('downloadResume');
+    downloadBtn.classList.remove('disabled');
+    downloadBtn.href = "{% url 'download_resume' %}?token=" + token;
+    console.log('reCAPTCHA muvaffaqiyatli!');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const downloadBtn = document.getElementById('downloadResume');
+    downloadBtn.addEventListener('click', function(e) {
+        if (!recaptchaToken) {
+            e.preventDefault();
+            alert('Iltimos, avval CAPTCHA ni to\'ldiring!');
+            return false;
+        }
+    });
+});
+</script>
+
+<!-- Vendor JS Files -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<!-- Qolgan scriptlar... -->
+
+</body>
 </html>

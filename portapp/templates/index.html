@@ -68,8 +68,6 @@
             <ul>
                 <li><a href="{% url 'index' %}" class="active">{% trans "Home" %}</a></li>
                 <li><a href="{% url 'about' %}">{% trans "About" %}</a></li>
-                <li><a href="{% url 'resume' %}">{% trans "Resume" %}</a></li>
-                <li><a href="{% url 'services' %}">{% trans "Services" %}</a></li>
                 <li><a href="{% url 'portfolio' %}">{% trans "Portfolio" %}</a></li>
                 <li class="dropdown"><a href="#"><span>{% trans "Dropdown" %}</span> <i
                         class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -145,7 +143,7 @@
             <div class="row gy-4 align-items-center">
                 <div class="col-lg-6 order-2 order-lg-1">
                     <div class="hero-content">
-                        <h1 data-aos="fade-up" data-aos-delay="200">{{hom.hellow}} <span
+                        <h1 data-aos="fade-up" data-aos-delay="200">{{hom.hellow}}<span
                                 class="highlight">{{hom.title}}</span></h1>
                         <h2 data-aos="fade-up" data-aos-delay="300"><span class="typed"
                                                                           data-typed-items="{{hom.creative}}"></span>

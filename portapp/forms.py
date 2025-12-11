@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 
-from .models import Home,About
+from .models import *
 
 
 # class HomeForm(forms.ModelForm):
@@ -103,19 +103,91 @@ class AboutForm(forms.ModelForm):
 
 
 
+class ServiceForm(forms.ModelForm):
+    class Meta:
+        model = Service
+        fields = [
+            'icon_class',
+            'title', 'title_uz', 'title_ru', 'title_en',
+            'description', 'description_uz', 'description_ru', 'description_en','is_active'
+        ]
+
+        widgets = {
+            'icon_class': forms.TextInput(attrs={'class': 'form-control'}),
+
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_uz': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_ru': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_en': forms.TextInput(attrs={'class': 'form-control'}),
+
+            'description': forms.Textarea(attrs={'class': 'form-control'}),
+            'description_uz': forms.Textarea(attrs={'class': 'form-control'}),
+            'description_ru': forms.Textarea(attrs={'class': 'form-control'}),
+            'description_en': forms.Textarea(attrs={'class': 'form-control'}),
+
+            'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
+
+
+class TimelineForm(forms.ModelForm):
+    class Meta:
+        model = Timeline
+        fields = [
+            'year',
+            'title', 'title_uz', 'title_ru', 'title_en',
+            'description', 'description_uz', 'description_ru', 'description_en', 'is_active'
+        ]
+
+        widgets = {
+            'year': forms.TextInput(attrs={'class': 'form-control'}),
+
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_uz': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_ru': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_en': forms.TextInput(attrs={'class': 'form-control'}),
+
+            'description': forms.Textarea(attrs={'class': 'form-control'}),
+            'description_uz': forms.Textarea(attrs={'class': 'form-control'}),
+            'description_ru': forms.Textarea(attrs={'class': 'form-control'}),
+            'description_en': forms.Textarea(attrs={'class': 'form-control'}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
+
+
+class SkillsSectionForm(forms.ModelForm):
+    class Meta:
+        model = SkillsSection
+        fields = [
+            'title', 'title_uz', 'title_ru', 'title_en',
+            'descriptionskills', 'descriptionskills_uz', 'descriptionskills_ru', 'descriptionskills_en',
+            'skillsfoiz', 'is_active'
+        ]
+
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_uz': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_ru': forms.TextInput(attrs={'class': 'form-control'}),
+            'title_en': forms.TextInput(attrs={'class': 'form-control'}),
+
+            'descriptionskills': forms.Textarea(attrs={'class': 'form-control'}),
+            'descriptionskills_uz': forms.Textarea(attrs={'class': 'form-control'}),
+            'descriptionskills_ru': forms.Textarea(attrs={'class': 'form-control'}),
+            'descriptionskills_en': forms.Textarea(attrs={'class': 'form-control'}),
+
+            'skillsfoiz': forms.NumberInput(attrs={'class': 'form-control', 'min': 0, 'max': 100}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
 
 
 
 
 
 
-
-
-
-
-
-
-
+class ContactForm(forms.Form):
+    name = forms.CharField(max_length=100)
+    email = forms.EmailField()
+    subject = forms.CharField(max_length=200)
+    message = forms.CharField(widget=forms.Textarea)
 
 
 
@@ -126,3 +198,23 @@ class UserLoginForm(AuthenticationForm):
     class Meta:
         model = User
         fields = ('username', 'password',)
+
+
+
+
+# portoflio page
+
+class PortfoliopageForm(forms.ModelForm):
+    class Meta:
+        model = Portfoliopage
+        fields = ['imagecard', 'link', 'titlecard']  # created_at avtomatik
+        widgets = {
+            'titlecard': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Card Title'}),
+            'link': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://example.com'}),
+            'imagecard': forms.ClearableFileInput(attrs={'class': 'form-control'}),
+        }
+        labels = {
+            'imagecard': 'Rasm (Image card)',
+            'link': 'Link',
+            'titlecard': 'Card title description',
+        }

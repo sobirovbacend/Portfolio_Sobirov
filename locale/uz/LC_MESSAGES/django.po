@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-27 09:59+0500\n"
+"POT-Creation-Date: 2025-11-29 21:06+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,7 @@ msgstr ""
 #: portapp/templates/resume.html:47 portapp/templates/services.html:54
 #: templates/partials/navbar.html:4
 msgid "Home"
-msgstr "Bosh Sahifa"
+msgstr "Bosh sahifa"
 
 #: portapp/templates/about.html:55 portapp/templates/about.html:129
 #: portapp/templates/contact.html:54 portapp/templates/index.html:70
@@ -50,14 +50,14 @@ msgstr "Xizmatlar"
 #: portapp/templates/index.html:73 portapp/templates/portfolio.html:58
 #: portapp/templates/resume.html:51 portapp/templates/services.html:58
 msgid "Portfolio"
-msgstr "Ishlarim"
+msgstr "Portfolio"
 
 #: portapp/templates/about.html:59 portapp/templates/contact.html:58
 #: portapp/templates/index.html:74 portapp/templates/portfolio.html:59
 #: portapp/templates/resume.html:52 portapp/templates/services.html:59
 #: templates/partials/navbar.html:10
 msgid "Dropdown"
-msgstr "Bo‘limlar"
+msgstr "Pastga menyu"
 
 #: portapp/templates/about.html:65 portapp/templates/contact.html:64
 #: portapp/templates/index.html:80 portapp/templates/portfolio.html:65
@@ -69,7 +69,7 @@ msgstr "Til"
 #: portapp/templates/index.html:119 portapp/templates/portfolio.html:104
 #: portapp/templates/resume.html:97 portapp/templates/services.html:104
 msgid "Login"
-msgstr "Login"
+msgstr "Kirish"
 
 #: portapp/templates/about.html:107 portapp/templates/contact.html:106
 #: portapp/templates/index.html:122 portapp/templates/portfolio.html:107
@@ -77,13 +77,66 @@ msgstr "Login"
 msgid " Contact "
 msgstr "Bog‘lanish"
 
-#: portapp/templates/about.html:148 portapp/templates/index.html:155
+#: portapp/templates/about.html:144 portapp/templates/index.html:155
 msgid "Portfoliomni ko‘ring"
 msgstr "Portfoliomni ko‘ring"
 
-#: portapp/templates/about.html:151
+#: portapp/templates/about.html:147
 msgid "Rezumeyni Yuklash"
 msgstr "Rezumeyni Yuklash"
+
+#: portapp/templates/about.html:183
+msgid "Sarkor Telecom"
+msgstr ""
+
+#: portapp/templates/about.html:184
+msgid "Sarkor Telecom’da sales agent sifatida ishladim."
+msgstr ""
+
+#: portapp/templates/about.html:190
+msgid "Najot Ta'lim"
+msgstr ""
+
+#: portapp/templates/about.html:191
+msgid "Bacend-Python-Django"
+msgstr ""
+
+#: portapp/templates/about.html:197
+msgid "Ta'lim"
+msgstr ""
+
+#: portapp/templates/about.html:198
+msgid "Algoritm Python database django orm rest"
+msgstr ""
+
+#: portapp/templates/about.html:227
+msgid "G‘oyalarni funksional va chiroyli raqamli tajribaga aylantiraman."
+msgstr "G‘oyalarni funksional va chiroyli raqamli tajribaga aylantiraman."
+
+#: portapp/templates/about.html:236
+msgid "Web"
+msgstr "Web"
+
+#: portapp/templates/about.html:242
+msgid "Qo'shiq"
+msgstr "Qo'shiq"
+
+#: portapp/templates/about.html:248
+msgid "Sayohat"
+msgstr "Sayohat"
+
+#: portapp/templates/about.html:254
+msgid "Muammoni hal qilish"
+msgstr "Muammoni hal qilish"
+
+#: portapp/templates/about.html:269
+msgid "Skills"
+msgstr "Ko'nikmalar"
+
+#: portapp/templates/about.html:270
+msgid ""
+"Yangi texnologiyalarni o‘rganishga va amaliyotda qo‘llashga doim tayyorman."
+msgstr "Yangi texnologiyalarni o‘rganishga va amaliyotda qo‘llashga doim tayyorman."
 
 #: portapp/templates/index.html:156
 msgid "Bog‘lanish"
@@ -91,15 +144,15 @@ msgstr "Bog‘lanish"
 
 #: portapp/templates/index.html:173
 msgid "Code"
-msgstr "Koder"
+msgstr "Kod"
 
 #: portapp/templates/index.html:177
 msgid "master"
-msgstr "telemaster"
+msgstr "usta"
 
 #: portapp/templates/index.html:181
 msgid "Ideas"
-msgstr "G‘oyalar"
+msgstr "G'oyalar"
 
 #: portfolio/settings.py:107
 msgid "Uzbek"
@@ -118,10 +171,8 @@ msgid "Language"
 msgstr ""
 
 #: templates/partials/navbar.html:55
-#, fuzzy
-#| msgid " Contact "
 msgid "Contact"
-msgstr "Bog‘lanish"
+msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/messages/apps.py:16
 msgid "Messages"

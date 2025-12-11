@@ -1,5 +1,5 @@
 from modeltranslation.translator import translator, TranslationOptions
-from .models import Home,About
+from .models import *
 
 
 class HomeTranslationOption(TranslationOptions):
@@ -13,3 +13,22 @@ class AboutTranslationOption(TranslationOptions):
 
 translator.register(About, AboutTranslationOption)
 
+
+class ServiceTranslationOption(TranslationOptions):
+    fields = ('title', 'description')
+
+translator.register(Service, ServiceTranslationOption)
+
+
+
+class TimelineTranslationOption(TranslationOptions):
+    fields = ('title', 'description')
+
+translator.register(Timeline, TimelineTranslationOption)
+
+
+
+class SkillsSectionTranslationOption(TranslationOptions):
+    fields = ('title', 'descriptionskills')
+
+translator.register(SkillsSection, SkillsSectionTranslationOption)

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Ma'lumotlarini Yangilash</title>
+
+</head>
+<body>
+<h1>All Services</h1>
+<a href="{% url 'service_admin_page' %}">Create New Service</a>
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for service in services %}
+        <tr>
+            <td>{{ service.title }}</td>
+            <td>{{ service.descriptionskills }}</td>
+            <td>
+                <a href="{% url 'update_service' service.id %}">Edit</a> |
+                <a href="{% url 'delete_service' service.id %}" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+</body>
+</html>

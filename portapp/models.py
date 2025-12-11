@@ -7,7 +7,7 @@ class Home(models.Model):
     creative = models.CharField(max_length=50)
     description = models.TextField()
     photo = models.ImageField(upload_to='photos/%Y/%m/%d/')
-
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="O'zgartirilgan")
 
     def __str__(self):
         return self.title
@@ -23,24 +23,72 @@ class About(models.Model):
     def __str__(self):
         return self.titlename
 
+    class Meta:
+        verbose_name = "Home"
+        verbose_name_plural = "Home"
 
-class AboutTarix(models.Model):
-    year = models.IntegerField()
-    title = models.CharField(max_length=50)
-    description = models.CharField(70)
 
+
+class Service(models.Model):
+    """Xizmatlar/Tajriba - Telemaster, Sarkor Telecom, Najot Ta'lim"""
+    icon_class = models.CharField(max_length=100, blank=True, verbose_name="Icon class", help_text="fas fa-wrench")
+    title = models.CharField(max_length=100, verbose_name="Nomi", help_text="Telemaster...")
+    description = models.TextField(verbose_name="Tavsif", help_text="Maishiy texnika...")
+    is_active = models.BooleanField(default=True, verbose_name="Faol")
+
+    class Meta:
+        verbose_name = "Xizmat"
+        verbose_name_plural = "Xizmatlar"
 
     def __str__(self):
         return self.title
 
 
-class AboutSkills(models.Model):
-    description = models.TextField()
-    sktitle = models.CharField(max_length=30)
-    skdesc = models.CharField(max_length=60)
-    skillfoiz = models.IntegerField()
+class Timeline(models.Model):
+    """Timeline hodisalari - 2022, 2025-07, 2025-06, 2025-10"""
+    year = models.CharField(max_length=20, verbose_name="Yil", help_text="2022, 2025-07...")
+    title = models.CharField(max_length=200, verbose_name="Sarlavha", help_text="Hunarni Boshlaganman...")
+    description = models.TextField(verbose_name="Tavsif")
+    is_active = models.BooleanField(default=True, verbose_name="Faol")
 
+    class Meta:
+        verbose_name = "Timeline"
+        verbose_name_plural = "Timeline"
 
     def __str__(self):
-        return self.sktitle
+        return self.title
 
+
+
+class SkillsSection(models.Model):
+    """Skills section - "Skills" va tavsif"""
+    title = models.CharField(max_length=100, default="Skills", verbose_name="Sarlavha")
+    descriptionskills = models.TextField(verbose_name="Tavsif", help_text="Ko'nikma haqida qisqacha")
+    skillsfoiz  = models.IntegerField(verbose_name="0 dan 100 gacha necha foiz bilish skilsni")
+    is_active = models.BooleanField(default=True, verbose_name="Faol")
+
+
+    class Meta:
+        verbose_name = "Skills Bo'limi"
+        verbose_name_plural = "Skills Bo'limi"
+
+    def __str__(self):
+        return self.title
+
+
+class PortfolioCategory(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.name
+
+
+class Portfoliopage(models.Model):
+    category = models.ForeignKey(PortfolioCategory, on_delete=models.CASCADE)  # << shu qo‘shildi
+    imagecard = models.ImageField(upload_to='cardportfolio/')
+    titlecard = models.CharField(max_length=30, default='cardtitle', verbose_name='card title description')
+    link = models.URLField(max_length=300, blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.titlecard
