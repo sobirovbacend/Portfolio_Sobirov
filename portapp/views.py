@@ -1,3 +1,5 @@
+from unicodedata import category
+
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth import authenticate, login
@@ -5,7 +7,6 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.conf import settings
-
 from .forms import *
 from .models import *
 from django.contrib.auth.models import User
@@ -23,13 +24,31 @@ def index(request):
 
 
 
+def portfolio(request, pk=None):
+    categories = PortfolioCategory.objects.all()  # barcha categorylar
+    portfpgstart = PortfolioPageStart.objects.first()
+
+    if pk:
+        category = get_object_or_404(PortfolioCategory, pk=pk)
+        items = Portfoliopage.objects.filter(category=category)
+    else:
+        category = None
+        items = Portfoliopage.objects.all()
+
+    context = {
+        "categories": categories,
+        "category": category,
+        "items": items,
+        "portfpgstart":portfpgstart,
+    }
+    return render(request, "portfolio.html", context)
 
 
-def portfolio(request):
-    return render(request,"portfolio.html")
 
-def contact(request):
-    return render(request,"contact.html")
+
+# =================
+
+
 
 def loginPage(request):
     if request.method == 'POST':
@@ -54,9 +73,6 @@ def loginPage(request):
 
 def adminUserPage(request):
     return render(request, 'adminpage.html')
-
-
-
 
 
 
@@ -172,6 +188,168 @@ def delete_timeline(request, id):
     timeline.delete()
     return redirect("timeline_admin_page")
 
+# ===========
+# Portfolio Page
+# ===========
+
+
+
+
+# # --- Admin sahifasi ---
+# def portfolioPageStart(request):
+#     portstart = PortfolioPageStart.objects.all()
+#     context = {
+#         "portstart":portstart,
+#     }
+#     return render(request, "admin_portfolio_list.html", context)
+
+# def portfolioPageStart(request):
+#     if request.method == "POST":
+#         form = PortfolioPageStartForm(request.POST,)
+#         if form.is_valid():
+#             form.save()
+#             return redirect('portfolio_admin_page')
+#     else:
+#         form = PortfoliopageForm()
+#     return render(request, "portfoliopage_form.html", {"form": form, "name": "Yangi Portfolio malumot  qo‘shish"})
+
+
+def portfolio_admin_page(request):
+    categories = PortfolioCategory.objects.all()
+    items = Portfoliopage.objects.all()
+    context = {
+        "categories":categories,
+        "items":items
+    }
+    return render(request, "admin_portfolio_list.html", context)
+
+
+
+# def contact_admin_page(request):
+#     categories = ContactPage.objects.all()
+#     context = {
+#         "categories":categories,
+#
+#     }
+#     return render(request, "admin_contact_list.html", context)
+
+
+
+# --- Yangi category qo‘shish ---
+def portfolio_category_add(request):
+    if request.method == "POST":
+        form = PortfolioCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('portfolio_admin_page')
+    else:
+        form = PortfolioCategoryForm()
+    return render(request, "portfolio_category_form.html", {"form": form, "name": "Yangi category qo‘shish"})
+# --- Yangi item qo‘shish ---
+
+def portfoliopage_add(request):
+    if request.method == "POST":
+        form = PortfoliopageForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('portfolio_admin_page')
+    else:
+        form = PortfoliopageForm()
+    return render(request, "portfoliopage_form.html", {"form": form, "name": "Yangi Portfolio item qo‘shish"})
+
+# --- Item update ---
+def portfoliopage_update(request, pk):
+    item = get_object_or_404(Portfoliopage, pk=pk)
+    if request.method == "POST":
+        form = PortfoliopageForm(request.POST, request.FILES, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('portfolio_admin_page')
+    else:
+        form = PortfoliopageForm(instance=item)
+    return render(request, "portfoliopage_form.html", {"form": form, "name": "Portfolio itemni o‘zgartirish"})
+
+# --- Item delete ---
+def portfoliopage_delete(request, pk):
+    item = get_object_or_404(Portfoliopage, pk=pk)
+    if request.method == "POST":
+        item.delete()
+        return redirect('portfolio_admin_page')
+    return render(request, "portfoliopage_confirm_delete.html", {"item": item})
+
+
+# --- Categoryni o‘zgartirish ---
+def portfolio_category_update(request, pk):
+    category = get_object_or_404(PortfolioCategory, pk=pk)
+    if request.method == "POST":
+        form = PortfolioCategoryForm(request.POST, instance=category)
+        if form.is_valid():
+            form.save()
+            return redirect('portfolio_admin_page')
+    else:
+        form = PortfolioCategoryForm(instance=category)
+    return render(request, "portfolio_category_form.html", {"form": form, "name": "Categoryni o‘zgartirish"})
+
+# --- Categoryni o‘chirish ---
+def portfolio_category_delete(request, pk):
+    category = get_object_or_404(PortfolioCategory, pk=pk)
+    if request.method == "POST":
+        category.delete()
+        return redirect('portfolio_admin_page')
+    return render(request, "portfolio_category_confirm_delete.html", {"category": category})
+
+
+
+def create_services(request):
+    if request.method == "POST":
+        form = ServiceForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("service_admin_page")
+    else:
+        form = ServiceForm()
+    return render(request, "service_form.html", {"form": form, "title": "Create New Service"})
+
+
+def create_timelines(request):
+    if request.method == "POST":
+        form = TimelineForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("timeline_admin_page")
+    else:
+        form = TimelineForm()
+    return render(request, "timeline_form.html", {"form": form, "title": "Create New Timeline"})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # ==================
@@ -216,8 +394,38 @@ def delete_skills(request, id):
 
 
 
+# Contact Page
+def contact(request):
+    contact_page = ContactPage.objects.first()
+    # form = ContactMessageForm()
 
+    # if request.method == "POST":
+    #     form = ContactMessageForm(request.POST)
+    #     if form.is_valid():
+    #         form.save()
+    #         return redirect("contact")
 
+    context = {
+        "contact_page": contact_page,
+        # "form": form,
+    }
+    return render(request, "contact.html", context)
+
+def update_contact_page(request):
+    contact = ContactPage.objects.first()
+
+    if request.method == "POST":
+        form = ContactPageForm(request.POST, instance=contact)
+        if form.is_valid():
+            form.save()
+            return redirect("adminUser")  # admin dashboard
+    else:
+        form = ContactPageForm(instance=contact)
+
+    return render(request, "update_contact_page.html", {
+        "form": form,
+        "contact": contact,
+    })
 
 
 
@@ -251,15 +459,18 @@ def about_page(request):
     return render(request, "about.html", context)
 
 
-def portfolio_page(request):
-    categories = PortfolioCategory.objects.all()
-    items = Portfoliopage.objects.all()
-
-    context = {
-        "categories": categories,
-        "items": items,
-    }
-    return render(request, "portfolio.html", context)
+# def portfolio_page(request):
+#     category = PortfolioCategory.objects.all()
+#     items1 = Portfoliopage.objects.all()
+#     print(f"Category count: {category.count()}")  # Konsolga chiqadi
+#     for cat in category:
+#         print(f"Category name: {cat.name}")
+#
+#     context = {
+#         "category": category,
+#         "items1": items1,
+#     }
+#     return render(request, "portfolio.html", context)
 
 
 
@@ -298,310 +509,260 @@ def about(request):
     return render(request, 'about.html', context)
 
 
+
 def download_resume(request):
     """Resume PDF yuklash - reCAPTCHA v2 bilan"""
 
-    # Token olish (GET parametr)
-    token = request.GET.get('token')
-
+    # ===== reCAPTCHA TOKEN =====
+    token = request.GET.get("token")
     if not token:
-        return JsonResponse({
-            'success': False,
-            'error': 'reCAPTCHA token topilmadi'
-        })
+        return JsonResponse({"success": False, "error": "reCAPTCHA token topilmadi"})
 
-    # reCAPTCHA v2 tekshirish (SCORE YO'Q!)
     try:
         data = {
-            'secret': settings.RECAPTCHA_SECRET_KEY,
-            'response': token
+            "secret": settings.RECAPTCHA_SECRET_KEY,
+            "response": token
         }
-
-        verify_response = requests.post(
-            'https://www.google.com/recaptcha/api/siteverify',
+        response = requests.post(
+            "https://www.google.com/recaptcha/api/siteverify",
             data=data,
             timeout=10
         )
-        result = verify_response.json()
+        result = response.json()
 
-        # Debug log
-        print(f"reCAPTCHA javob: {result}")
-
-        # reCAPTCHA v2 - faqat success tekshirish (SCORE YO'Q!)
-        if not result.get('success'):
-            error_codes = result.get('error-codes', [])
-            print(f"reCAPTCHA xatolik kodlari: {error_codes}")
-
-            return JsonResponse({
-                'success': False,
-                'error': 'Robot tekshiruvi muvaffaqiyatsiz. Iltimos, qaytadan urinib ko\'ring.',
-                'error_codes': error_codes
-            })
-
-        # reCAPTCHA muvaffaqiyatli!
-        print("reCAPTCHA muvaffaqiyatli!")
-
-    except requests.exceptions.Timeout:
-        print("reCAPTCHA timeout xatolik")
-        return JsonResponse({
-            'success': False,
-            'error': 'Tarmoq xatolik: timeout'
-        })
+        if not result.get("success"):
+            return JsonResponse({"success": False, "error": "Robot tekshiruvi muvaffaqiyatsiz"})
 
     except Exception as e:
-        print(f"reCAPTCHA xatolik: {str(e)}")
-        return JsonResponse({
-            'success': False,
-            'error': f'Xatolik: {str(e)}'
-        })
+        return JsonResponse({"success": False, "error": str(e)})
 
-    # PDF yaratish
-    try:
-        buffer = BytesIO()
-        p = canvas.Canvas(buffer, pagesize=A4)
+    # ===== PDF BOSHLASH =====
+    buffer = BytesIO()
+    p = canvas.Canvas(buffer, pagesize=A4)
+    width, height = A4
+    y = height - 60
 
-        width, height = A4
-        y = height - 60  # Yuqoridan boshlash
-
-        # ===== HOME SECTION =====
-        home = Home.objects.first()
-        if home:
-            # Title
-            p.setFont("Helvetica-Bold", 20)
-            p.drawString(50, y, home.title)
-            y -= 30
-
-            # Hello + Creative
-            p.setFont("Helvetica-BoldOblique", 14)
-            p.drawString(50, y, f"{home.hellow} - {home.creative}")
-            y -= 30
-
-            # Description
-            p.setFont("Helvetica", 11)
-            lines = wrap_text(home.description, 85)
-            for line in lines:
-                if y < 60:
-                    p.showPage()
-                    y = height - 60
-                p.drawString(50, y, line)
-                y -= 16
-
-            y -= 25
-
-        # Separator line
-        if y < 100:
-            p.showPage()
-            y = height - 60
-        p.setStrokeColorRGB(0.7, 0.7, 0.7)
-        p.line(50, y, width - 50, y)
+    # ================= HOME =================
+    home = Home.objects.first()
+    if home:
+        p.setFont("Helvetica-Bold", 20)
+        p.drawString(50, y, home.title)
         y -= 30
 
-        # ===== ABOUT SECTION =====
-        about = About.objects.first()
-        if about:
-            if y < 120:
-                p.showPage()
-                y = height - 60
+        p.setFont("Helvetica-Oblique", 14)
+        p.drawString(50, y, f"{home.hellow} - {home.creative}")
+        y -= 25
 
-            # Section title
-            p.setFont("Helvetica-Bold", 16)
-            p.setFillColorRGB(0.2, 0.4, 0.6)
-            p.drawString(50, y, "About Me")
-            p.setFillColorRGB(0, 0, 0)
-            y -= 28
+        p.setFont("Helvetica", 11)
+        for line in wrap_text(home.description, 90):
+            p.drawString(50, y, line)
+            y -= 16
 
-            # Name/Title
-            p.setFont("Helvetica-Bold", 13)
-            p.drawString(50, y, about.titlename)
-            y -= 22
+        if home.photo:
+            try:
+                p.drawImage(
+                    home.photo.path,
+                    width - 230,
+                    y - 180,
+                    width=180,
+                    height=180
+                )
+                y -= 200
+            except:
+                pass
 
-            # Description
-            p.setFont("Helvetica", 10)
-            lines = wrap_text(about.description, 90)
-            for line in lines:
-                if y < 60:
-                    p.showPage()
-                    y = height - 60
-                p.drawString(50, y, line)
-                y -= 15
-
-            y -= 25
-
-        # Separator
-        if y < 100:
+    # ================= ABOUT =================
+    about = About.objects.first()
+    if about:
+        if y < 150:
             p.showPage()
             y = height - 60
-        p.setStrokeColorRGB(0.7, 0.7, 0.7)
-        p.line(50, y, width - 50, y)
-        y -= 30
 
-        # ===== SERVICES/EXPERIENCE SECTION =====
-        services = Service.objects.filter(is_active=True)
-        if services.exists():
-            if y < 150:
-                p.showPage()
-                y = height - 60
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, "About Me")
+        y -= 25
 
-            # Section title
-            p.setFont("Helvetica-Bold", 16)
-            p.setFillColorRGB(0.2, 0.4, 0.6)
-            p.drawString(50, y, "Experience / Services")
-            p.setFillColorRGB(0, 0, 0)
-            y -= 28
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, about.titlename)
+        y -= 14
 
-            for service in services:
-                if y < 110:
-                    p.showPage()
-                    y = height - 60
+        p.setFont("Helvetica", 10)
+        for line in wrap_text(about.description, 95):
+            p.drawString(50, y, line)
+            y -= 20
 
-                # Service title
-                p.setFont("Helvetica-Bold", 12)
-                p.drawString(70, y, service.title)
-                y -= 20
+    # ================= SERVICES =================
+    services = Service.objects.filter(is_active=True)
+    if services.exists():
+        if y < 150:
+            p.showPage()
+            y = height - 60
 
-                # Service description
-                p.setFont("Helvetica", 9)
-                lines = wrap_text(service.description, 85)
-                for line in lines:
-                    if y < 60:
-                        p.showPage()
-                        y = height - 60
-                    p.drawString(70, y, line)
-                    y -= 14
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, "Experience / Services")
+        y -= 25
 
-                y -= 12
+        for s in services:
+            p.setFont("Helvetica-Bold", 12)
+            p.drawString(70, y, s.title)
+            y -= 18
 
+            p.setFont("Helvetica", 9)
+            for line in wrap_text(s.description, 90):
+                p.drawString(70, y, line)
+                y -= 14
+            y -= 10
+
+    # ================= TIMELINE =================
+    timeline = Timeline.objects.filter(is_active=True)
+    if timeline.exists():
+        if y < 150:
+            p.showPage()
+            y = height - 60
+
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, "Timeline")
+        y -= 25
+
+        for t in timeline:
+            p.setFont("Helvetica-Bold", 11)
+            p.drawString(70, y, f"{t.year} - {t.title}")
+            y -= 18
+
+            p.setFont("Helvetica", 9)
+            for line in wrap_text(t.description, 90):
+                p.drawString(70, y, line)
+                y -= 14
+            y -= 10
+
+    # ================= PORTFOLIO =================
+    portfolio_start = PortfolioPageStart.objects.first()
+    portfolio_items = Portfoliopage.objects.all()
+
+    if portfolio_start and portfolio_items.exists():
+        if y < 170:
+            p.showPage()
+            y = height - 60
+
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, portfolio_start.titleh2)
+        y -= 25
+
+        p.setFont("Helvetica", 10)
+        for line in wrap_text(portfolio_start.portdescription, 95):
+            p.drawString(50, y, line)
+            y -= 14
         y -= 10
 
-        # Separator
-        if y < 100:
-            p.showPage()
-            y = height - 60
-        p.setStrokeColorRGB(0.7, 0.7, 0.7)
-        p.line(50, y, width - 50, y)
-        y -= 30
-
-        # ===== TIMELINE SECTION =====
-        timeline = Timeline.objects.filter(is_active=True)
-        if timeline.exists():
-            if y < 150:
+        for item in portfolio_items:
+            if y < 160:
                 p.showPage()
                 y = height - 60
 
-            # Section title
-            p.setFont("Helvetica-Bold", 16)
-            p.setFillColorRGB(0.2, 0.4, 0.6)
-            p.drawString(50, y, "Timeline")
-            p.setFillColorRGB(0, 0, 0)
-            y -= 28
+            p.setFont("Helvetica-Bold", 12)
+            p.drawString(70, y, item.titlecard)
+            y -= 18
 
-            for item in timeline:
-                if y < 110:
-                    p.showPage()
-                    y = height - 60
-
-                # Year + Title
-                p.setFont("Helvetica-Bold", 11)
-                p.drawString(70, y, f"{item.year} - {item.title}")
-                y -= 18
-
-                # Description
+            if item.link:
                 p.setFont("Helvetica", 9)
-                lines = wrap_text(item.description, 85)
-                for line in lines:
-                    if y < 60:
-                        p.showPage()
-                        y = height - 60
-                    p.drawString(70, y, line)
-                    y -= 14
+                p.drawString(70, y, item.link)
+                y -= 14
 
-                y -= 12
+            if item.imagecard:
+                try:
+                    p.drawImage(
+                        item.imagecard.path,
+                        width - 230,
+                        y - 120,
+                        width=120,
+                        height=120
+                    )
+                except:
+                    pass
 
+            y -= 130
+
+    # ================= SKILLS =================
+    skills = SkillsSection.objects.filter(is_active=True)
+    if skills.exists():
+        if y < 150:
+            p.showPage()
+            y = height - 60
+
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, "Skills")
+        y -= 25
+
+        for s in skills:
+            p.setFont("Helvetica-Bold", 11)
+            p.drawString(70, y, f"{s.title} - {s.skillsfoiz}%")
+            y -= 18
+
+            p.setFont("Helvetica", 9)
+            for line in wrap_text(s.descriptionskills, 90):
+                p.drawString(70, y, line)
+                y -= 14
+            y -= 10
+
+    # ================= CONTACT =================
+    contact = ContactPage.objects.first()
+    if contact:
+        if y < 170:
+            p.showPage()
+            y = height - 60
+
+        p.setFont("Helvetica-Bold", 16)
+        p.drawString(50, y, contact.title)
+        y -= 25
+
+        p.setFont("Helvetica", 11)
+        for line in wrap_text(contact.description, 95):
+            p.drawString(50, y, line)
+            y -= 14
         y -= 10
 
-        # Separator
-        if y < 100:
-            p.showPage()
-            y = height - 60
-        p.setStrokeColorRGB(0.7, 0.7, 0.7)
-        p.line(50, y, width - 50, y)
-        y -= 30
+        # Location
+        p.setFont("Helvetica-Bold", 12)
+        p.drawString(50, y, contact.location_title)
+        y -= 16
+        p.setFont("Helvetica", 10)
+        for line in wrap_text(contact.location_text, 90):
+            p.drawString(50, y, line)
+            y -= 14
+        y -= 10
 
-        # ===== SKILLS SECTION =====
-        skills = SkillsSection.objects.filter(is_active=True)
-        if skills.exists():
-            if y < 200:
-                p.showPage()
-                y = height - 60
+        # Phone
+        p.setFont("Helvetica-Bold", 12)
+        p.drawString(50, y, contact.phone_title)
+        y -= 16
+        p.setFont("Helvetica", 10)
+        p.drawString(50, y, contact.phone_1)
+        y -= 14
+        if contact.phone_2:
+            p.drawString(50, y, contact.phone_2)
+            y -= 14
+        y -= 10
 
-            # Section title
-            p.setFont("Helvetica-Bold", 16)
-            p.setFillColorRGB(0.2, 0.4, 0.6)
-            p.drawString(50, y, "Skills")
-            p.setFillColorRGB(0, 0, 0)
-            y -= 28
+        # Email
+        p.setFont("Helvetica-Bold", 12)
+        p.drawString(50, y, contact.email_title)
+        y -= 16
+        p.setFont("Helvetica", 10)
+        p.drawString(50, y, contact.email_1)
+        y -= 14
+        if contact.email_2:
+            p.drawString(50, y, contact.email_2)
+            y -= 14
+        y -= 10
 
-            for skill in skills:
-                if y < 80:
-                    p.showPage()
-                    y = height - 60
+    # ===== PDF YAKUN =====
+    p.showPage()
+    p.save()
+    buffer.seek(0)
 
-                # Skill name + percentage
-                p.setFont("Helvetica-Bold", 11)
-                p.drawString(70, y, f"{skill.title} - {skill.skillsfoiz}%")
-                y -= 18
-
-                # Skill description
-                p.setFont("Helvetica", 9)
-                lines = wrap_text(skill.descriptionskills, 85)
-                for line in lines:
-                    if y < 60:
-                        p.showPage()
-                        y = height - 60
-                    p.drawString(70, y, line)
-                    y -= 14
-
-                y -= 5
-
-                # Progress bar
-                bar_max_width = 250
-                bar_width = (skill.skillsfoiz / 100) * bar_max_width
-
-                # Background bar
-                p.setFillColorRGB(0.85, 0.85, 0.85)
-                p.rect(70, y - 8, bar_max_width, 10, fill=1, stroke=0)
-
-                # Progress bar
-                p.setFillColorRGB(0.2, 0.6, 0.3)
-                p.rect(70, y - 8, bar_width, 10, fill=1, stroke=0)
-
-                # Reset color
-                p.setFillColorRGB(0, 0, 0)
-
-                y -= 25
-
-        # PDF tugadi
-        p.showPage()
-        p.save()
-        buffer.seek(0)
-
-        # Response qaytarish
-        response = HttpResponse(buffer, content_type="application/pdf")
-        response['Content-Disposition'] = 'attachment; filename="Resume.pdf"'
-
-        print("✅ PDF muvaffaqiyatli yaratildi va yuborildi!")
-        return response
-
-    except Exception as e:
-        print(f"❌ PDF yaratishda xatolik: {str(e)}")
-        import traceback
-        traceback.print_exc()
-
-        return JsonResponse({
-            'success': False,
-            'error': f'PDF yaratishda xatolik: {str(e)}'
-        })
-
+    response = HttpResponse(buffer, content_type="application/pdf")
+    response["Content-Disposition"] = 'attachment; filename="Resume.pdf"'
+    return response
 
 def wrap_text(text, max_chars):
     """Matnni qatorlarga bo'lish"""
@@ -629,40 +790,3 @@ def wrap_text(text, max_chars):
 
     return lines if lines else [""]
 
-
-
-
-
-
-
-
-
-
-
-#  Chat Ai qoshilyapti jigar
-
-# import json
-# from django.http import JsonResponse
-# from gpt4all import GPT4All
-#
-# # Model fayli yo'lini to'liq ko'rsating
-# model = GPT4All("/home/sobirov/Downloads/ggml-gpt4all-l13b-snoozy.bin")
-#
-# def chat(request):
-#     if request.method == "POST":
-#         data = json.loads(request.body)
-#         user_message = data.get("message")
-#
-#         about_me = """
-#         Ismim Sobirov Salohiddin.
-#         Men Django bilan portfolio saytlar yarataman.
-#         Loyihalarim: Blog sayti, Portfolio sayt, ToDo App.
-#         """
-#
-#         prompt = f"{about_me}\nFoydalanuvchi so‘radi: {user_message}\nJavob qisqa va do‘stona bo‘lsin."
-#
-#         ai_reply = model.generate(prompt)
-#         return JsonResponse({"reply": ai_reply})
-#
-#
-# model = GPT4All("/home/sobirov/Downloads/ggml-gpt4all-l13b-snoozy.bin", allow_download=False)

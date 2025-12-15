@@ -2,18 +2,98 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Card Component -->
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">{{ title }}</h4>
+                    </div>
 
+                    <div class="card-body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
 
-<h2>{{ title }}</h2>
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save</button>
-</form>
-<a href="{% url 'service_admin_page' %}">Back to Service List</a>
+                            <!-- Manual form rendering with Bootstrap -->
+                            {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label">
+                                    <strong>{{ field.label }}</strong>
+                                </label>
 
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                                {% endif %}
+
+                                {% if field.errors %}
+                                <div class="alert alert-danger mt-1 py-2">
+                                    {% for error in field.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-success px-4">
+                                    <i class="fas fa-save me-2"></i>Save
+                                </button>
+
+                                <a href="{% url 'service_admin_page' %}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Add Bootstrap classes to form elements -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add Bootstrap classes
+            const inputs = document.querySelectorAll('input:not([type=checkbox]):not([type=radio]), textarea, select');
+            inputs.forEach(input => {
+                input.classList.add('form-control');
+            });
+
+            // Handle file inputs
+            const fileInputs = document.querySelectorAll('input[type=file]');
+            fileInputs.forEach(input => {
+                input.classList.add('form-control-file');
+            });
+
+            // Handle checkboxes and radios
+            const checks = document.querySelectorAll('input[type=checkbox], input[type=radio]');
+            checks.forEach(check => {
+                check.classList.add('form-check-input');
+                const parent = check.parentElement;
+                if (parent && parent.tagName === 'P') {
+                    parent.classList.add('form-check');
+                    const label = parent.querySelector('label');
+                    if (label) {
+                        label.classList.add('form-check-label');
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>

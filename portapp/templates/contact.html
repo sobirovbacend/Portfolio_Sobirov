@@ -101,7 +101,7 @@
                         <li><a href="{% url 'login' %}">{% trans "Login" %}</a></li>
                     </ul>
                 </li>
-                <li><a href="{% url 'contact' %}"  class="active">{% blocktrans %} Contact {% endblocktrans %}</a></li>
+                <li><a href="{% url 'contact' %}" class="active">{% blocktrans %} Contact {% endblocktrans %}</a></li>
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
 
@@ -120,13 +120,14 @@
 <main class="main">
 
     <!-- Contact Section -->
+    {% if contact_page %}
     <section id="contact" class="contact section">
 
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
-            <h2>Contact</h2>
-            <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis
-                unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+            <h2>{% trans "Bog'lanish" %}</h2>
+            <p>{% trans "Agar Men bilan bog‘lanish kerak bo‘lsa, quyidagi shakl orqali xabar qoldirishingiz mumkin. Men imkon
+                qadar tezroq javob beraman." %}</p>
         </div><!-- End Section Title -->
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -134,18 +135,16 @@
             <div class="row g-4 g-lg-5">
                 <div class="col-lg-5">
                     <div class="info-box" data-aos="fade-up" data-aos-delay="200">
-                        <h3>Contact Info</h3>
-                        <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum
-                            primis.</p>
+                        <h3>{{ contact_page.title }}</h3>
+                        <p>{{ contact_page.description }}</p>
 
                         <div class="info-item" data-aos="fade-up" data-aos-delay="300">
                             <div class="icon-box">
                                 <i class="bi bi-geo-alt"></i>
                             </div>
                             <div class="content">
-                                <h4>Our Location</h4>
-                                <p>A108 Adam Street</p>
-                                <p>New York, NY 535022</p>
+                                <h4>{{ contact_page.location_title }}</h4>
+                                <p>{{ contact_page.location_text }}</p>
                             </div>
                         </div>
 
@@ -154,9 +153,9 @@
                                 <i class="bi bi-telephone"></i>
                             </div>
                             <div class="content">
-                                <h4>Phone Number</h4>
-                                <p>+1 5589 55488 55</p>
-                                <p>+1 6678 254445 41</p>
+                                <h4>{{ contact_page.phone_title}}</h4>
+                                <p>{{ contact_page.phone_1}}</p>
+                                <p>{{ contact_page.phone_2}}</p>
                             </div>
                         </div>
 
@@ -165,58 +164,798 @@
                                 <i class="bi bi-envelope"></i>
                             </div>
                             <div class="content">
-                                <h4>Email Address</h4>
-                                <p>info@example.com</p>
-                                <p>contact@example.com</p>
+                                <h4>{{ contact_page.email_title }}</h4>
+                                <p>{{ contact_page.email_1 }}</p>
+                                <p>{{ contact_page.email_2 }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
+                {% endif %}
 
-                <div class="col-lg-7">
-                    <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-                        <h3>Get In Touch</h3>
-                        <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum
-                            primis.</p>
 
-                        <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up"
-                              data-aos-delay="200">
-                            <div class="row gy-4">
 
-                                <div class="col-md-6">
-                                    <input type="text" name="name" class="form-control" placeholder="Your Name"
-                                           required="">
-                                </div>
 
-                                <div class="col-md-6 ">
-                                    <input type="email" class="form-control" name="email" placeholder="Your Email"
-                                           required="">
-                                </div>
+<div class="col-lg-7">
+    <div class="ai-assistant-container" data-aos="fade-up" data-aos-delay="300">
+        <h3>🤖 Portfolio AI Yordamchi</h3>
+        <p>Mening ko'nikmalarim, loyihalarim yoki tajribam haqida har qanday savolingiz bo'lsa so'rang. Men yordam berishga tayyorman!</p>
 
-                                <div class="col-12">
-                                    <input type="text" class="form-control" name="subject" placeholder="Subject"
-                                           required="">
-                                </div>
-
-                                <div class="col-12">
-                                    <textarea class="form-control" name="message" rows="6" placeholder="Message"
-                                              required=""></textarea>
-                                </div>
-
-                                <div class="col-12 text-center">
-                                    <div class="loading">Loading</div>
-                                    <div class="error-message"></div>
-                                    <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                                    <button type="submit" class="btn">Send Message</button>
-                                </div>
-
-                            </div>
-                        </form>
-
+        <!-- AI Chat Interfeysi -->
+        <div class="ai-chat-widget">
+            <!-- Chat Sarlavhasi -->
+            <div class="chat-header">
+                <div class="ai-avatar">
+                    <div class="avatar-icon">🤖</div>
+                    <div class="ai-status">
+                        <span class="status-dot online"></span>
+                        <span>Onlayn</span>
                     </div>
                 </div>
+                <div class="ai-info">
+                    <h5>Portfolio Yordamchi</h5>
+                    <p>Loyihalarim, ko'nikmalarim yoki tajribam haqida so'rang</p>
+                </div>
+                <button class="chat-settings" onclick="toggleSettings()">
+                    <i class="bi bi-gear"></i>
+                </button>
+            </div>
 
+            <!-- Chat Xabarlar Konteyneri -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Xush kelibsiz xabari -->
+                <div class="message ai-message">
+                    <div class="message-content">
+                        <p>👋 Assalomu alaykum! Men sizning portfolio AI yordamchingizman. Mendan so'rashingiz mumkin:</p>
+                        <ul>
+                            <li>📁 Loyihalarim va portfolio ishlarim</li>
+                            <li>💻 Texnik ko'nikmalar va texnologiyalar</li>
+                            <li>🎓 Ta'lim va ish tajribam</li>
+                            <li>📞 Aloqa ma'lumotlarim</li>
+                            <li>⚡ Taklif qiladigan xizmatlarim</li>
+                            <li>🔧 Maishiy texnika tamiri ko'nikmalarim</li>
+                        </ul>
+                        <p>Nimani bilishni xohlaysiz?</p>
+                    </div>
+                    <div class="message-time">Hozir</div>
+                </div>
+            </div>
+
+            <!-- Tezkor Harakat Tugmalari -->
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="sendQuickQuestion('Loyihalaringiz haqida gapirib bering')">
+                    <i class="bi bi-folder"></i> Loyihalarim
+                </button>
+                <button class="quick-btn" onclick="sendQuickQuestion('Qanday ko\'nikmalaringiz bor?')">
+                    <i class="bi bi-code-slash"></i> Ko'nikmalar
+                </button>
+                <button class="quick-btn" onclick="sendQuickQuestion('Siz bilan qanday bog\'lanish mumkin?')">
+                    <i class="bi bi-envelope"></i> Aloqa
+                </button>
+                <button class="quick-btn" onclick="sendQuickQuestion('Qanday xizmatlaringiz bor?')">
+                    <i class="bi bi-briefcase"></i> Xizmatlar
+                </button>
+                <button class="quick-btn" onclick="sendQuickQuestion('Texnika tamiri haqida gapirib bering')">
+                    <i class="bi bi-tools"></i> Texnika Tamiri
+                </button>
+            </div>
+
+            <!-- Chat Kirish -->
+            <div class="chat-input-container">
+                <input type="text"
+                       id="chatInput"
+                       placeholder="Portfelim haqida savol bering..."
+                       onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">
+                    <i class="bi bi-send"></i>
+                </button>
+                <button class="voice-btn" onclick="toggleVoiceInput()">
+                    <i class="bi bi-mic"></i>
+                </button>
+            </div>
+
+            <!-- Yozayotgandek Ko'rsatkich -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span>AI yozyapti...</span>
+            </div>
+        </div>
+
+        <!-- AI Statistika -->
+        <div class="ai-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="questionsCount">0</div>
+                <div class="stat-label">Savollar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Mavjudlik</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">Darhol</div>
+                <div class="stat-label">Javob Vaqti</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.ai-assistant-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.ai-chat-widget {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ai-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-icon {
+    font-size: 2.5rem;
+    background: rgba(255,255,255,0.2);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.ai-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4CAF50;
+}
+
+.status-dot.online {
+    background: #4CAF50;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.ai-info {
+    flex: 1;
+}
+
+.ai-info h5 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.ai-info p {
+    margin: 5px 0 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.chat-settings {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.chat-settings:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.chat-messages {
+    height: 350px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.message {
+    margin-bottom: 20px;
+    max-width: 80%;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-message {
+    margin-right: auto;
+}
+
+.user-message {
+    margin-left: auto;
+}
+
+.message-content {
+    padding: 15px;
+    border-radius: 18px;
+    position: relative;
+}
+
+.ai-message .message-content {
+    background: white;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    border-top-left-radius: 5px;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.message-content ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.message-content li {
+    margin: 5px 0;
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.quick-actions {
+    padding: 15px 20px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 15px;
+    background: #f0f2f5;
+    border: none;
+    border-radius: 25px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.quick-btn:hover {
+    background: #e4e6e9;
+    transform: translateY(-2px);
+}
+
+.chat-input-container {
+    display: flex;
+    padding: 15px 20px;
+    background: white;
+    border-top: 1px solid #eee;
+    gap: 10px;
+}
+
+#chatInput {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#chatInput:focus {
+    border-color: #667eea;
+}
+
+.send-btn, .voice-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+}
+
+.send-btn:hover, .voice-btn:hover {
+    transform: scale(1.1);
+}
+
+.voice-btn.listening {
+    background: #ff4757;
+    animation: pulse 1s infinite;
+}
+
+.typing-indicator {
+    padding: 10px 20px;
+    background: white;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #667eea;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+.ai-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .chat-messages {
+        height: 300px;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+    }
+
+    .quick-btn {
+        min-width: 100%;
+    }
+
+    .ai-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+
+<script>
+// Portfolio Ma'lumotlari - Sizning haqingizdagi ma'lumotlar
+const portfolioData = {
+    name: "Sobirov Salohiddin",
+    title: "Python/Django Dasturchi & Texnik Mutaxassis",
+    skills: {
+        dasturlash: ["Python", "Django", "Django REST Framework", "HTML/CSS", "Bootstrap", "JavaScript"],
+        dizayn: ["Figma", "Adobe XD", "Photoshop"],
+        vositalar: ["Git", "SQL", "PostgreSQL", "Docker", "Linux", "VS Code"],
+        texnika: ["Maishiy Texnika Tamiri", "Elektr jihozlari", "Komp'yuter tamiri", "Konditsionerlar", "Muzlatkichlar", "Kir yuvish mashinalari"]
+    },
+    projects: [
+        {
+            name: "E-commerce Sayti",
+            description: "To'liq funksiyali onlayn do'kon platformasi",
+            tech: ["Django", "Python", "PostgreSQL", "Bootstrap", "JavaScript"],
+            link: "#"
+        },
+        {
+            name: "Portfolio Veb-sayt",
+            description: "Interaktiv va zamonaviy portfolio platformasi",
+            tech: ["HTML/CSS", "JavaScript", "Bootstrap", "GSAP"],
+            link: "#"
+        },
+        {
+            name: "Texnika Servis Tizimi",
+            description: "Maishiy texnikalarni tamirlash va boshqarish tizimi",
+            tech: ["Django", "Python", "SQL", "Bootstrap"],
+            link: "#"
+        }
+    ],
+    experience: [
+        {
+            role: "Python/Django Dasturchi",
+            company: "Texnologiya Kompaniyasi",
+            period: "2022 - Hozirgacha",
+            description: "Veb-ilovalarni ishlab chiqish va optimallashtirish"
+        },
+        {
+            role: "Texnik Mutaxassis",
+            company: "Texnika Servis Markazi",
+            period: "2020 - 2022",
+            description: "Maishiy texnikalarni diagnostika qilish, tamirlash va texnik xizmat ko'rsatish"
+        }
+    ],
+    education: [
+        {
+            degree: "Axborot Texnologiyalari Bakalavri",
+            school: "Toshkent Axborot Texnologiyalari Universiteti",
+            year: "2021"
+        },
+        {
+            degree: "Maishiy Texnika Tamiri Mutaxassisi",
+            school: "Kasb-hunar Kolleji",
+            year: "2019"
+        }
+    ],
+    contact: {
+        email: "salohiddinsobirov007@gmail.com",
+        phone: "+998 94 871 52 58",
+        phone2: "+998 90 007 92 49",
+        location: "Toshkent shahar, Yashnobod tumani",
+        social: {
+            linkedin: "https://linkedin.com/in/salohiddin",
+            github: "https://github.com/salohiddin",
+            telegram: "@salohiddin_dev"
+        }
+    },
+    services: [
+        "Veb-dasturlash (Python/Django/REST Framework)",
+        "Veb-sayt yaratish va optimallashtirish",
+        "Maishiy texnika tamiri va xizmati",
+        "Komp'yuter texnik xizmati",
+        "Maslahat va konsultatsiya",
+        "Dasturiy ta'minot o'rnatish va sozlash"
+    ],
+    languages: {
+        uzbek: "Ona tili",
+        english: "O'rta daraja",
+        russian: "Yaxshi"
+    }
+};
+
+// Chat holati
+let chatHistory = [];
+let questionsCount = 0;
+let isListening = false;
+let recognition = null;
+
+// Dastlabki sozlamalar
+document.addEventListener('DOMContentLoaded', function() {
+    updateQuestionsCount();
+
+    // Ovozli aniqlashni ishga tushirish (qo'llab-quvvatlansa)
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        // O'zbek tilini tanlash
+        recognition.lang = 'uz-UZ';
+
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('chatInput').value = transcript;
+            sendMessage();
+        };
+
+        recognition.onerror = function(event) {
+            console.error('Ovozli aniqlash xatosi:', event.error);
+        };
+    }
+});
+
+// Xabar yuborish funksiyasi
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    // Foydalanuvchi xabarini qo'shish
+    addMessage(message, 'user');
+    input.value = '';
+
+    // Hisoblagichni yangilash
+    questionsCount++;
+    updateQuestionsCount();
+
+    // Yozayotgandek ko'rsatkichni ko'rsatish
+    showTypingIndicator();
+
+    // Kechikish bilan AI javobini yaratish
+    setTimeout(() => {
+        const response = generateAIResponse(message);
+        addMessage(response, 'ai');
+        hideTypingIndicator();
+
+        // Avtomatik pastga skroll qilish
+        const chatContainer = document.getElementById('chatMessages');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }, 1000 + Math.random() * 1000);
+}
+
+// Tezkor savol tugmalari
+function sendQuickQuestion(question) {
+    document.getElementById('chatInput').value = question;
+    sendMessage();
+}
+
+// Savolga asoslangan AI javobini yaratish
+function generateAIResponse(query) {
+    const lowerQuery = query.toLowerCase();
+    let response = "";
+
+    // Kalit so'zlarni tekshirish va mos javob yaratish
+    if (lowerQuery.includes('salom') || lowerQuery.includes('hello') || lowerQuery.includes('assalom') || lowerQuery.includes('hi') || lowerQuery.includes('alo')) {
+        response = `👋 Assalomu alaykum! Men ${portfolioData.name}, ${portfolioData.title}. Sizga qanday yordam bera olaman?`;
+    }
+    else if (lowerQuery.includes('ko\'nikma') || lowerQuery.includes('skill') || lowerQuery.includes('bilim') || lowerQuery.includes('texnologiya') || lowerQuery.includes('qobiliyat') || lowerQuery.includes('bilasiz')) {
+        response = `🛠️ **Mening Texnik Ko'nikmalarim:**\n\n`;
+        response += `**Dasturlash:** ${portfolioData.skills.dasturlash.join(', ')}\n`;
+        response += `**Dizayn:** ${portfolioData.skills.dizayn.join(', ')}\n`;
+        response += `**Dasturiy Vositalar:** ${portfolioData.skills.vositalar.join(', ')}\n`;
+        response += `**Texnika Tamiri:** ${portfolioData.skills.texnika.join(', ')}\n\n`;
+        response += `Men doim yangi texnologiyalarni o'rganishda davom etaman!`;
+    }
+    else if (lowerQuery.includes('loyiha') || lowerQuery.includes('project') || lowerQuery.includes('ish') || lowerQuery.includes('portfolio') || lowerQuery.includes('qilgan') || lowerQuery.includes('qildingiz')) {
+        response = `📁 **Mening So'nggi Loyihalarim:**\n\n`;
+        portfolioData.projects.forEach((loyiha, index) => {
+            response += `${index + 1}. **${loyiha.name}**\n`;
+            response += `   ${loyiha.description}\n`;
+            response += `   Texnologiyalar: ${loyiha.tech.join(', ')}\n\n`;
+        });
+        response += `Qaysi loyiha haqida batafsil ma'lumot kerak?`;
+    }
+    else if (lowerQuery.includes('tajriba') || lowerQuery.includes('experience') || lowerQuery.includes('ish') || lowerQuery.includes('ishlagan') || lowerQuery.includes('ish joyi') || lowerQuery.includes('ishlayapsiz')) {
+        response = `💼 **Mening Ish Tajribam:**\n\n`;
+        portfolioData.experience.forEach(tajriba => {
+            response += `**${tajriba.role}** - ${tajriba.company}\n`;
+            response += `(${tajriba.period})\n`;
+            response += `${tajriba.description}\n\n`;
+        });
+    }
+    else if (lowerQuery.includes('aloqa') || lowerQuery.includes('contact') || lowerQuery.includes('email') || lowerQuery.includes('telefon') || lowerQuery.includes('bog\'lanish') ||
+             lowerQuery.includes('raqam') || lowerQuery.includes('nomer') || lowerQuery.includes('telephone') || lowerQuery.includes('boglanish') ||
+             lowerQuery.includes('qanday bog') || lowerQuery.includes('boglan') || lowerQuery.includes('telefoni') || lowerQuery.includes('raqamingiz') ||
+             lowerQuery.includes('bilan bog') || lowerQuery.includes('kontakt') || lowerQuery.includes('manzil')) {
+        response = `📞 **Aloqa Ma'lumotlarim:**\n\n`;
+        response += `📧 **Email manzillarim:**\n`;
+        response += `• salohiddinsobirov007@gmail.com\n`;
+        response += `• sobirovbackend@gmail.com\n\n`;
+
+        response += `📱 **Telefon raqamlarim:**\n`;
+        response += `• +998 94 871 52 58\n`;
+        response += `• +998 90 007 92 49\n\n`;
+
+        response += `📍 **Manzilim:**\n`;
+        response += `${portfolioData.contact.location}\n\n`;
+
+        response += `**Ijtimoiy tarmoqlarim:**\n`;
+        response += `• LinkedIn: ${portfolioData.contact.social.linkedin}\n`;
+        response += `• GitHub: ${portfolioData.contact.social.github}\n`;
+        response += `• Telegram: ${portfolioData.contact.social.telegram}\n\n`;
+        response += `Men bilan istalgan vaqt bog'lanishdan tortinmang!`;
+    }
+    else if (lowerQuery.includes('xizmat') || lowerQuery.includes('service') || lowerQuery.includes('taklif') || lowerQuery.includes('qilaman') || lowerQuery.includes('qila') || lowerQuery.includes('xizmatlar')) {
+        response = `⚡ **Taklif Qiladigan Xizmatlarim:**\n\n`;
+        portfolioData.services.forEach((xizmat, index) => {
+            response += `✅ ${xizmat}\n`;
+        });
+        response += `\nUshbu xizmatlardan qaysi biri sizni qiziqtirmoqda?`;
+    }
+    else if (lowerQuery.includes('ta\'lim') || lowerQuery.includes('education') || lowerQuery.includes('o\'qigan') || lowerQuery.includes('daraja') || lowerQuery.includes('maktab') || lowerQuery.includes('o\'qish')) {
+        response = `🎓 **Ta'limim:**\n\n`;
+        portfolioData.education.forEach(ta => {
+            response += `**${ta.degree}**\n`;
+            response += `${ta.school} (${ta.year})\n\n`;
+        });
+    }
+    else if (lowerQuery.includes('til') || lowerQuery.includes('language') || lowerQuery.includes('gapira') || lowerQuery.includes('bilaman') || lowerQuery.includes('tillar')) {
+        response = `🗣️ **Biladigan Tillarim:**\n\n`;
+        for (const [til, daraja] of Object.entries(portfolioData.languages)) {
+            response += `• ${til.charAt(0).toUpperCase() + til.slice(1)}: ${daraja}\n`;
+        }
+    }
+    else if (lowerQuery.includes('django') || lowerQuery.includes('python') || lowerQuery.includes('rest') || lowerQuery.includes('backend')) {
+        response = `🐍 **Python/Django Ko'nikmalarim:**\n\n`;
+        response += `Men quyidagilarni bilaman va qila olaman:\n\n`;
+        response += `✅ Django framework'ida veb-ilovalar yaratish\n`;
+        response += `✅ Django REST Framework bilan API ishlab chiqish\n`;
+        response += `✅ PostgreSQL, SQL ma'lumotlar bazalari bilan ishlash\n`;
+        response += `✅ HTML/CSS, Bootstrap bilan frontend ishlari\n`;
+        response += `✅ Git versiya boshqaruvi\n\n`;
+        response += `Python/Django bo'yicha loyihalarim haqida batafsil ma'lumot berishim mumkin.`;
+    }
+    else if (lowerQuery.includes('texnika') || lowerQuery.includes('tamir') || lowerQuery.includes('remont') || lowerQuery.includes('servis') || lowerQuery.includes('texnik')) {
+        response = `🔧 **Texnika Tamiri Ko'nikmalarim:**\n\n`;
+        response += `Men quyidagi maishiy texnikalarni tamir qila olaman:\n\n`;
+        response += `✅ Muzlatkichlar va sovutgichlar\n`;
+        response += `✅ Kir yuvish mashinalari\n`;
+        response += `✅ Konditsionerlar\n`;
+        response += `✅ Pechlar va gaz plitalari\n`;
+        response += `✅ Elektr jihozlar\n`;
+        response += `✅ Komp'yuterlar va monitorlar\n\n`;
+        response += `Texnika tamiri bo'yicha 2+ yillik professional tajribam bor.`;
+    }
+    else if (lowerQuery.includes('ism') || lowerQuery.includes('name') || lowerQuery.includes('kim') || lowerQuery.includes('siz kim') || lowerQuery.includes('kimsiz') || lowerQuery.includes('sizni ismingiz')) {
+        response = `Men ${portfolioData.name}ning portfolio AI yordamchisiyman. ${portfolioData.name} - ${portfolioData.title}.`;
+    }
+    else if (lowerQuery.includes('yashash') || lowerQuery.includes('yashay') || lowerQuery.includes('toshkent') || lowerQuery.includes('yashnobod')) {
+        response = `📍 **Manzilim:**\n\n`;
+        response += `Toshkent shahar, Yashnobod tumanida yashayman.`;
+    }
+    else {
+        // Standart javob
+        const responses = [
+            "Qiziq savol! Nimani bilishni xohlashingizni aniqroq aytib bera olasizmi?",
+            "Men sizning portfolio'ngiz haqida ma'lumot berish uchun shu yerdaman. Ko'nikmalarim, loyihalarim yoki tajribam haqida so'rang!",
+            "Yaxshi savol! Men texnik ko'nikmalarim, loyihalarim, ish tajribam yoki aloqa ma'lumotlarim haqida gapirishim mumkin.",
+            "Tushunmadim, uzr. Veb-dasturlash loyihalarim, dizayn ko'nikmalarim yoki professional tajribam haqida so'rashingiz mumkin.",
+            "Savolingizni tushunmadim. Iltimos, quyidagilardan birini so'rang: loyihalarim, ko'nikmalarim, tajribam yoki aloqa ma'lumotlarim."
+        ];
+        response = responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    return response;
+}
+
+// Xabar qo'shish
+function addMessage(text, sender) {
+    const chatMessages = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    messageDiv.innerHTML = `
+        <div class="message-content">
+            <p>${text.replace(/\n/g, '<br>')}</p>
+        </div>
+        <div class="message-time">${time}</div>
+    `;
+
+    chatMessages.appendChild(messageDiv);
+    chatHistory.push({ text, sender, time });
+
+    // Avtomatik skroll
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Yozayotgandek ko'rsatkich
+function showTypingIndicator() {
+    document.getElementById('typingIndicator').style.display = 'flex';
+}
+
+function hideTypingIndicator() {
+    document.getElementById('typingIndicator').style.display = 'none';
+}
+
+// Savollar hisoblagichini yangilash
+function updateQuestionsCount() {
+    document.getElementById('questionsCount').textContent = questionsCount;
+}
+
+// Ovozli kirish
+function toggleVoiceInput() {
+    if (!recognition) {
+        addMessage("Kechirasiz, ovozli aniqlash sizning brauzeringizda qo'llab-quvvatlanmaydi.", 'ai');
+        return;
+    }
+
+    const voiceBtn = document.querySelector('.voice-btn');
+
+    if (!isListening) {
+        recognition.start();
+        voiceBtn.classList.add('listening');
+        isListening = true;
+    } else {
+        recognition.stop();
+        voiceBtn.classList.remove('listening');
+        isListening = false;
+    }
+}
+
+// Enter tugmasini boshqarish
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+// Sozlamalarni o'zgartirish (joy egasi)
+function toggleSettings() {
+    addMessage("Sozlamalar xususiyati tez orada qo'shiladi! Hozircha ishlab chiqilmoqda.", 'ai');
+}
+
+// Chat tarixini eksport qilish
+function exportChat() {
+    const chatText = chatHistory.map(msg =>
+        `${msg.sender.toUpperCase()} (${msg.time}): ${msg.text}`
+    ).join('\n\n');
+
+    const blob = new Blob([chatText], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'portfolio-chat-history.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Klaviatura navigatsiyasi
+document.addEventListener('keydown', (e) => {
+    if (document.querySelector('.gallery-lightbox')) return;
+
+    if (e.key === 'ArrowRight') sendQuickQuestion('Keyingi savol');
+    if (e.key === 'ArrowLeft') sendQuickQuestion('Oldingi savol');
+});
+</script>
             </div>
 
         </div>
@@ -225,29 +964,6 @@
 
 </main>
 
-<footer id="footer" class="footer">
-
-    <div class="container">
-        <div class="copyright text-center ">
-            <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong>
-                <span>All Rights Reserved<br></span></p>
-        </div>
-        <div class="social-links d-flex justify-content-center">
-            <a href=""><i class="bi bi-twitter-x"></i></a>
-            <a href=""><i class="bi bi-facebook"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
-            <a href=""><i class="bi bi-linkedin"></i></a>
-        </div>
-        <div class="credits">
-            <!-- All the links in the footer should remain intact. -->
-            <!-- You can delete the links only if you've purchased the pro version. -->
-            <!-- Licensing information: https://bootstrapmade.com/license/ -->
-            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-        </div>
-    </div>
-
-</footer>
 
 <!-- Scroll Top -->
 <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i

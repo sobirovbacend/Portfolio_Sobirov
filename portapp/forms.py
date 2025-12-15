@@ -5,31 +5,6 @@ from django.contrib.auth.models import User
 from .models import *
 
 
-# class HomeForm(forms.ModelForm):
-#     class Meta:
-#         model = Home
-#         fields = ['hellow','title','creative','description','photo']
-#         widgets = {
-#         'hellow': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter hellow'}),
-#         'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter title'}),
-#         'creative': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter creative'}),
-#         'description': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter description'}),
-#         'photo' : forms.ClearableFileInput(attrs={'class': 'form-control-file'}),
-#         }
-
-
-# class AboutForm(forms.ModelForm):
-#     class Meta:
-#         model = About
-#         fields = ['titledescpteg','titlename','description','photo']
-#         widgets = {
-#         'titledescpteg': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'about bosh sahifa sharh p'}),
-#         'titlename': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'about title h2'}),
-#         'description': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'about Malumot'}),
-#         'photo' : forms.ClearableFileInput(attrs={'class': 'form-control-file'}),
-#
-#         }
-
 
 class HomeForm(forms.ModelForm):
     class Meta:
@@ -203,18 +178,115 @@ class UserLoginForm(AuthenticationForm):
 
 
 # portoflio page
+# PortfolioCategory Form
+class PortfolioCategoryForm(forms.ModelForm):
+    class Meta:
+        model = PortfolioCategory
+        fields = ['name_uz', 'name_ru', 'name_en']
+        widgets = {
+            'name_uz': forms.TextInput(attrs={'class':'form-control'}),
+            'name_ru': forms.TextInput(attrs={'class':'form-control'}),
+            'name_en': forms.TextInput(attrs={'class':'form-control'}),
+        }
 
+
+#  portfolio start Page Form
+class PortfolioPageStartForm(forms.ModelForm):
+    class Meta:
+        model = PortfolioPageStart
+        fields = ['titleh2_uz','titleh2_ru','titleh2_en','portdescription_uz','portdescription_ru','portdescription_en']
+        widgets = {
+            'titleh2_uz': forms.TextInput(attrs={'class':'form-control'}),
+            'titleh2_ru': forms.TextInput(attrs={'class': 'form-control'}),
+            'titleh2_en': forms.TextInput(attrs={'class': 'form-control'}),
+            'portdescription_uz':forms.Textarea(attrs={'class':'form-control'}),
+            'portdescription_ru': forms.Textarea(attrs={'class': 'form-control'}),
+            'portdescription_en': forms.Textarea(attrs={'class': 'form-control'}),
+        }
+
+
+
+# Portfoliopage Form
 class PortfoliopageForm(forms.ModelForm):
     class Meta:
         model = Portfoliopage
-        fields = ['imagecard', 'link', 'titlecard']  # created_at avtomatik
+        fields = ['category','imagecard','titlecard_uz', 'titlecard_ru', 'titlecard_en','link']
         widgets = {
-            'titlecard': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Card Title'}),
-            'link': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://example.com'}),
+            'category': forms.Select(attrs={'class': 'form-control'}),
+            'titlecard_uz': forms.TextInput(attrs={'class':'form-control'}),
+            'titlecard_ru': forms.TextInput(attrs={'class':'form-control'}),
+            'titlecard_en': forms.TextInput(attrs={'class':'form-control'}),
+            'link': forms.URLInput(attrs={'class': 'form-control'}),
             'imagecard': forms.ClearableFileInput(attrs={'class': 'form-control'}),
+
         }
-        labels = {
-            'imagecard': 'Rasm (Image card)',
-            'link': 'Link',
-            'titlecard': 'Card title description',
+
+
+
+
+
+class ContactPageForm(forms.ModelForm):
+    class Meta:
+        model = ContactPage
+        fields = [
+            # TITLE
+            'title', 'title_uz', 'title_ru', 'title_en',
+
+            # DESCRIPTION
+            'description', 'description_uz', 'description_ru', 'description_en',
+
+            # LOCATION
+            'location_title', 'location_title_uz', 'location_title_ru', 'location_title_en',
+            'location_text', 'location_text_uz', 'location_text_ru', 'location_text_en',
+
+            # PHONE
+            'phone_title', 'phone_title_uz', 'phone_title_ru', 'phone_title_en',
+            'phone_1', 'phone_2',
+
+            # EMAIL
+            'email_title', 'email_title_uz', 'email_title_ru', 'email_title_en',
+            'email_1', 'email_2',
+        ]
+
+        widgets = {
+            # TITLE
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter title'}),
+            'title_uz': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter title [uz]'}),
+            'title_ru': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter title [ru]'}),
+            'title_en': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter title [en]'}),
+
+            # DESCRIPTION
+            'description': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter description'}),
+            'description_uz': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter description [uz]'}),
+            'description_ru': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter description [ru]'}),
+            'description_en': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter description [en]'}),
+
+            # LOCATION
+            'location_title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location title'}),
+            'location_title_uz': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location title [uz]'}),
+            'location_title_ru': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location title [ru]'}),
+            'location_title_en': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location title [en]'}),
+
+            'location_text': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location text'}),
+            'location_text_uz': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location text [uz]'}),
+            'location_text_ru': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location text [ru]'}),
+            'location_text_en': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter location text [en]'}),
+
+            # PHONE
+            'phone_title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter phone title'}),
+            'phone_title_uz': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter phone title [uz]'}),
+            'phone_title_ru': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter phone title [ru]'}),
+            'phone_title_en': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter phone title [en]'}),
+
+            'phone_1': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+998 xx xxx xx xx'}),
+            'phone_2': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+998 xx xxx xx xx'}),
+
+            # EMAIL
+            'email_title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter email title'}),
+            'email_title_uz': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter email title [uz]'}),
+            'email_title_ru': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter email title [ru]'}),
+            'email_title_en': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter email title [en]'}),
+
+            'email_1': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'example@mail.com'}),
+            'email_2': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'example@mail.com'}),
         }

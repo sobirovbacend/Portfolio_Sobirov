@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>About - FolioOne Bootstrap Template</title>
+    <title>About</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
 
@@ -30,13 +30,7 @@
     <!-- Main CSS File -->
     <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
 
-    <!-- =======================================================
-    * Template Name: FolioOne
-    * Template URL: https://bootstrapmade.com/folioone-bootstrap-portfolio-website-template/
-    * Updated: Aug 23 2025 with Bootstrap v5.3.7
-    * Author: BootstrapMade.com
-    * License: https://bootstrapmade.com/license/
-    ======================================================== -->
+
 </head>
 
 <body class="portfolio-page">
@@ -120,16 +114,14 @@
 
 <main class="main">
 
-    <!-- Portfolio Section -->
-    <!-- Portfolio Section -->
 
     <section id="portfolio" class="portfolio section">
-
+        {% if portfpgstart %}
         <div class="container section-title" data-aos="fade-up">
-            <h2>Portfolio</h2>
-            <p>Quyida mening amalga oshirgan loyihalarimni ko‘rishingiz mumkin.</p>
+            <h2>{{ portfpgstart.titleh2 }}</h2>
+            <p>{{ portfpgstart.portdescription }}</p>
         </div>
-
+        {% endif %}
         <div class="container" data-aos="fade-up" data-aos-delay="100">
 
             <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
@@ -137,11 +129,15 @@
                 <!-- CATEGORY FILTERS -->
                 <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
                     <!-- Barchasini ko'rsatish -->
-                    <li data-filter="*" class="filter-active">Barchasi</li>
+                    <li class=""><a href="{% url 'portfolio' %}">Barchasi</a></li>
+
                     {% for cat in categories %}
-                    <li data-filter=".filter-{{ cat.id }}">{{ cat.name }}</li>
+                    <li class="{{ cat.pk }}">
+                        <a href="{% url 'portfolio' cat.pk %}">{{ cat.name }}</a>
+                    </li>
                     {% endfor %}
                 </ul>
+
 
                 <!-- PORTFOLIO ITEMS -->
                 <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
@@ -181,29 +177,6 @@
     </section>
 </main>
 
-<footer id="footer" class="footer">
-
-    <div class="container">
-        <div class="copyright text-center ">
-            <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong>
-                <span>All Rights Reserved<br></span></p>
-        </div>
-        <div class="social-links d-flex justify-content-center">
-            <a href=""><i class="bi bi-twitter-x"></i></a>
-            <a href=""><i class="bi bi-facebook"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
-            <a href=""><i class="bi bi-linkedin"></i></a>
-        </div>
-        <div class="credits">
-            <!-- All the links in the footer should remain intact. -->
-            <!-- You can delete the links only if you've purchased the pro version. -->
-            <!-- Licensing information: https://bootstrapmade.com/license/ -->
-            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-        </div>
-    </div>
-
-</footer>
 
 <!-- Scroll Top -->
 <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i

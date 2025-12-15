@@ -75,6 +75,13 @@ class SkillsSection(models.Model):
     def __str__(self):
         return self.title
 
+class PortfolioPageStart(models.Model):
+    titleh2 = models.CharField(max_length=50, default="Portfolio", verbose_name="Portfolio page h2 title")
+    portdescription = models.TextField(verbose_name="bu p teg malumot uchun portfolio page boshi")
+
+
+    def __str__(self):
+        return self.titleh2
 
 class PortfolioCategory(models.Model):
     name = models.CharField(max_length=50)
@@ -84,11 +91,33 @@ class PortfolioCategory(models.Model):
 
 
 class Portfoliopage(models.Model):
-    category = models.ForeignKey(PortfolioCategory, on_delete=models.CASCADE)  # << shu qo‘shildi
+    category = models.ForeignKey(PortfolioCategory, on_delete=models.CASCADE)
     imagecard = models.ImageField(upload_to='cardportfolio/')
-    titlecard = models.CharField(max_length=30, default='cardtitle', verbose_name='card title description')
+    titlecard = models.CharField(max_length=30, default=    'cardtitle', verbose_name='card title description')
     link = models.URLField(max_length=300, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.titlecard
+
+
+# Contact Page
+class ContactPage(models.Model):
+    title = models.CharField(max_length=100, default="Contact")
+    description = models.TextField()
+
+    location_title = models.CharField(max_length=100, default="Our Location")
+    location_text = models.CharField(max_length=200)
+
+    phone_title = models.CharField(max_length=100, default="Phone Number")
+    phone_1 = models.CharField(max_length=50)
+    phone_2 = models.CharField(max_length=50, blank=True)
+
+    email_title = models.CharField(max_length=100, default="Email Address")
+    email_1 = models.EmailField()
+    email_2 = models.EmailField(blank=True)
+
+    def __str__(self):
+        return self.title
+
+
